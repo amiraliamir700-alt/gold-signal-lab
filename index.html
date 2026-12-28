@@ -1,68 +1,209 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#101827"><link rel="manifest" href="manifest.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Gold Signal Lab</title>
 <style>
-:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--txt:#e8eef8;--muted:#9aabc2;--green:#25c58a;--red:#ff6677;--gold:#e8b95b;--line:#26364d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
+:root{
+--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;
+--txt:#e8eef8;--muted:#9aabc2;--green:#25c58a;
+--red:#ff6677;--gold:#e8b95b;--line:#26364d
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
 header{padding:18px 16px 12px;background:#101a2b;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-h1{font-size:20px;margin:0 0 5px}small,.muted{color:var(--muted)}main{padding:12px;max-width:760px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
-.k{font-size:12px;color:var(--muted)}.v{font-size:22px;font-weight:bold;margin-top:6px;direction:ltr;text-align:right}
-h2{font-size:15px;margin:0 0 12px}.row{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:8px 0}
-.pill{border-radius:30px;padding:5px 10px;font-size:12px;background:var(--panel2)}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
+h1{font-size:20px;margin:0 0 5px}
+small,.muted{color:var(--muted)}
+main{padding:12px;max-width:760px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
+.k{font-size:12px;color:var(--muted)}
+.v{font-size:22px;font-weight:bold;margin-top:6px;direction:ltr;text-align:right}
+h2{font-size:15px;margin:0 0 12px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:8px 0}
+.pill{border-radius:30px;padding:5px 10px;font-size:12px;background:var(--panel2)}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.gold{color:var(--gold)}
 button{border:0;border-radius:10px;padding:11px 14px;background:var(--gold);color:#171717;font-weight:bold;font-size:13px}
 button.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
 input{background:#0b1423;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px;width:100%}
 label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px}
 iframe{width:100%;height:330px;border:0;border-radius:10px;background:#101827}
-table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:right}
-.note{font-size:11px;line-height:1.8;color:var(--muted)}.wide{grid-column:1/-1}
-.statusdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:5px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style></head>
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:right}
+.note{font-size:11px;line-height:1.8;color:var(--muted)}
+.wide{grid-column:1/-1}
+@media(min-width:600px){
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
 <body>
-<header><h1>Gold Signal Lab <span class="gold">●</span></h1><small>آزمایشگاه سیگنال XAUUSD · نسخه موبایل آزمایشی</small></header>
+
+<header>
+<h1>Gold Signal Lab <span class="gold">●</span></h1>
+<small>آزمایشگاه سیگنال XAUUSD · نسخه موبایل آزمایشی</small>
+</header>
+
 <main>
+
 <div class="grid">
- <div class="card"><div class="k">قیمت مرجع XAUUSD</div><div class="v" id="price">—</div><small id="feed">در انتظار اتصال…</small></div>
- <div class="card"><div class="k">موجودی دمو</div><div class="v" id="balance">$100.00</div><small>شروع: ۱۰۰ دلار</small></div>
- <div class="card"><div class="k">معامله باز</div><div class="v" id="openTrade">—</div><small id="openMeta">فقط شبیه‌سازی</small></div>
- <div class="card"><div class="k">وین‌ریت بسته‌شده</div><div class="v" id="winrate">—</div><small id="counts">۰ معامله</small></div>
+<div class="card">
+<div class="k">قیمت مرجع XAUUSD</div>
+<div class="v" id="price">—</div>
+<small id="feed">در انتظار اتصال…</small>
 </div>
-<section class="card"><h2>نمودار TradingView</h2>
-<div class="note">این نمودار مستقل از موتور سیگنال است و قیمت را از منبع داده خود TradingView می‌گیرد.</div>
+
+<div class="card">
+<div class="k">موجودی دمو</div>
+<div class="v" id="balance">$100.00</div>
+<small>شروع: ۱۰۰ دلار</small>
+</div>
+
+<div class="card">
+<div class="k">معامله باز</div>
+<div class="v" id="openTrade">—</div>
+<small id="openMeta">فقط شبیه‌سازی</small>
+</div>
+
+<div class="card">
+<div class="k">وین‌ریت بسته‌شده</div>
+<div class="v" id="winrate">—</div>
+<small id="counts">۰ معامله</small>
+</div>
+</div>
+
+<section class="card">
+<h2>نمودار TradingView</h2>
+<div class="note">
+نمودار XAUUSD با تایم‌فریم یک‌دقیقه‌ای.
+</div>
+
 <div class="row" style="margin-top:12px;flex-wrap:wrap">
 <button id="openChart">بازکردن نمودار در مرورگر</button>
 <button class="secondary" id="reloadChart">تلاش دوباره برای نمایش نمودار</button>
 </div>
+
 <div id="chartFrameWrap" style="margin-top:10px">
-<iframe id="tvFrame" title="TradingView XAUUSD chart" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=1&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=101827&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"></iframe>
+<iframe id="tvFrame"
+title="TradingView XAUUSD chart"
+loading="lazy"
+referrerpolicy="no-referrer-when-downgrade"
+src="https://www.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=1&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=101827&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en">
+</iframe>
 </div>
-<div class="note">اگر نمودار داخل این صفحه باز نشد، دکمه «بازکردن نمودار در مرورگر» را بزن. بعضی برنامه‌های نمایش فایل HTML اجازه بارگذاری نمودارهای خارجی را نمی‌دهند.</div>
+
+<div class="note">
+اگر نمودار داخل صفحه باز نشد، دکمه بازکردن نمودار در مرورگر را بزن.
+</div>
 </section>
-<section class="card"><h2>وضعیت موتور تحلیل</h2>
-<div class="row"><span>ATR HEMA · تایم‌فریم ۱۵ دقیقه</span><b id="m15" class="pill">در حال جمع‌آوری کندل</b></div>
-<div class="row"><span>ATR HEMA · تایم‌فریم ۱ دقیقه</span><b id="m1hema" class="pill">—</b></div>
-<div class="row"><span>AlgoAlpha · تایم‌فریم ۱ دقیقه</span><b id="algo" class="pill">—</b></div>
-<div class="row"><span>آخرین سیگنال</span><b id="signal" class="pill">هنوز سیگنالی نیست</b></div>
-<div class="note">سیگنال فقط پس از بسته‌شدن کندل یک‌دقیقه‌ای بررسی می‌شود. در شروع، موتور باید داده کافی جمع کند؛ بستن و بازکردن صفحه می‌تواند داده‌های موقت را از نو بسازد.</div>
+
+<section class="card">
+<h2>وضعیت موتور تحلیل · فقط M1</h2>
+
+<div class="row">
+<span>ATR HEMA · یک دقیقه</span>
+<b id="m1hema" class="pill">در انتظار داده</b>
+</div>
+
+<div class="row">
+<span>AlgoAlpha · یک دقیقه</span>
+<b id="algo" class="pill">در انتظار داده</b>
+</div>
+
+<div class="row">
+<span>آخرین سیگنال</span>
+<b id="signal" class="pill">هنوز سیگنالی نیست</b>
+</div>
+
+<div class="note">
+خرید: هر دو اندیکاتور سبز.
+فروش: هر دو اندیکاتور قرمز.
+ورود فقط پس از بسته‌شدن کندل یک‌دقیقه‌ای انجام می‌شود.
+</div>
 </section>
-<section class="card"><h2>تنظیمات شبیه‌سازی</h2>
+
+<section class="card">
+<h2>تنظیمات شبیه‌سازی</h2>
+
 <div class="grid">
- <div><label>حد ضرر (پیپ)</label><input id="sl" type="number" value="20"></div>
- <div><label>حد سود (پیپ)</label><input id="tp" type="number" value="60"></div>
- <div><label>حجم (لات)</label><input id="lot" type="number" value="0.01" step="0.01"></div>
- <div><label>ارزش هر ۱ دلار حرکت برای ۰٫۰۱ لات ($)</label><input id="value" type="number" value="1" step="0.1"></div>
+<div>
+<label>حد ضرر (پیپ)</label>
+<input id="sl" type="number" value="20">
 </div>
-<div class="row"><button id="save">ذخیره تنظیمات</button><button class="secondary" id="reset">ریست حساب دمو</button></div>
-<div class="note">فرض محاسباتی فعلی: ۱ پیپ طلا = ۰٫۱۰ دلار حرکت قیمت؛ بنابراین SL=۲۰ پیپ یعنی ۲ دلار فاصله و TP=۶۰ پیپ یعنی ۶ دلار. ارزش دلاری حرکت به قرارداد بروکر وابسته است؛ مقدار پیش‌فرض صرفاً فرض دموست.</div>
+
+<div>
+<label>حد سود (پیپ)</label>
+<input id="tp" type="number" value="60">
+</div>
+
+<div>
+<label>حجم (لات)</label>
+<input id="lot" type="number" value="0.01" step="0.01">
+</div>
+
+<div>
+<label>ارزش هر ۱ دلار حرکت برای ۰٫۰۱ لات ($)</label>
+<input id="value" type="number" value="1" step="0.1">
+</div>
+</div>
+
+<div class="row">
+<button id="save">ذخیره تنظیمات</button>
+<button class="secondary" id="reset">ریست حساب دمو</button>
+</div>
+
+<div class="note">
+۱ پیپ طلا = ۰٫۱۰ دلار حرکت قیمت.
+حد ضرر ۲۰ پیپ = ۲ دلار فاصله.
+حد سود ۶۰ پیپ = ۶ دلار فاصله.
+ارزش دلاری حرکت به قرارداد بروکر وابسته است.
+</div>
 </section>
-<section class="card"><h2>گزارش معاملات فرضی</h2><div class="row"><span id="summary">هنوز معامله‌ای ثبت نشده.</span><button class="secondary" id="export">خروجی CSV</button></div>
-<div style="overflow:auto"><table><thead><tr><th>زمان</th><th>جهت</th><th>ورود</th><th>خروج</th><th>نتیجه</th><th>P/L</th></tr></thead><tbody id="trades"><tr><td colspan="6" class="muted">بدون معامله</td></tr></tbody></table></div>
+
+<section class="card">
+<h2>گزارش معاملات فرضی</h2>
+<div class="row">
+<span id="summary">هنوز معامله‌ای ثبت نشده.</span>
+<button class="secondary" id="export">خروجی CSV</button>
+</div>
+
+<div style="overflow:auto">
+<table>
+<thead>
+<tr>
+<th>زمان</th>
+<th>جهت</th>
+<th>ورود</th>
+<th>خروج</th>
+<th>نتیجه</th>
+<th>P/L</th>
+</tr>
+</thead>
+<tbody id="trades">
+<tr><td colspan="6" class="muted">بدون معامله</td></tr>
+</tbody>
+</table>
+</div>
 </section>
-<section class="card"><h2>وضعیت اتصال و محدودیت‌ها</h2><div id="connection" class="note">در حال تلاش برای دریافت قیمت…</div>
-<div class="note">این نسخه برای ارزیابی اولیه است، نه استفاده با پول واقعی. منبع عمومی ممکن است قطعی، تأخیر یا اختلاف قیمت با بروکر داشته باشد. داده کندل از لحظه بازشدن اپ جمع‌آوری می‌شود و سابقه کامل M1/M15 هنوز بارگذاری نمی‌شود.</div></section>
-</main><script src="app.js"></script></body></html>
+
+<section class="card">
+<h2>وضعیت اتصال و محدودیت‌ها</h2>
+<div id="connection" class="note">در حال تلاش برای دریافت قیمت…</div>
+<div class="note">
+این نسخه آزمایشی است و سفارش واقعی ارسال نمی‌کند.
+منبع عمومی قیمت ممکن است با قیمت بروکر اختلاف داشته باشد.
+داده‌های کندل از زمان بازشدن برنامه جمع‌آوری می‌شوند.
+</div>
+</section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
